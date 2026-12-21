@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ethen — software projects</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #0f1115; color: #e8eaf0; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 32px; margin: 0 0 8px; }
+  .sub { color: #9aa3b2; margin: 0 0 36px; line-height: 1.6; }
+  .card { background: #171b22; border: 1px solid #242a35; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+  .card h2 { font-size: 18px; margin: 0 0 6px; }
+  .card p { margin: 0; color: #b7becb; line-height: 1.6; font-size: 15px; }
+  .tag { display: inline-block; font-size: 12px; color: #7ee2a8; border: 1px solid #24513a; border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
+  a { color: #6cb6ff; text-decoration: none; }
+  footer { color: #6b7484; font-size: 14px; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ethen</h1>
+  <p class="sub">Independent developer building bots, on-chain tooling and small web apps.
+  Most of my work is automation: Telegram bots, contract-safety checks and data pipelines.</p>
+
+  <div class="card">
+    <span class="tag">Telegram bot</span>
+    <h2>Party Bot (@kaiwanxiao_bot)</h2>
+    <p>A Telegram group party bot with a Mini App front end: virtual-points red packets,
+    a prize wheel with full settlement flow, and per-group game state. Built on
+    Cloudflare Workers with a web Mini App.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">On-chain tooling</span>
+    <h2>Mint Radar &amp; Contract Checker (@MintRadarCheckBot)</h2>
+    <p>Monitoring and safety-check tooling for new token mints on BSC: on-chain log
+    polling, contract verification checks (Sourcify exact-match), holder and liquidity
+    screening, and alerts pushed to a Telegram channel.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Hackathon builds</span>
+    <h2>OrbitPay &amp; Market Rush</h2>
+    <p>Hackathon projects including a Stellar-based payment demo (OrbitPay, demo payment
+    verified end to end) and a Solana market game submitted to Solana Blitz.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Automation</span>
+    <h2>Ops automation</h2>
+    <p>Scheduled pipelines for content operations, daily check-ins, price/mint watching
+    and reporting, running on small VPS instances with watchdog recovery.</p>
+  </div>
+
+  <footer>GitHub: <a href="https://github.com/ethenxuy">github.com/ethenxuy</a></footer>
+</main>
+</body>
+</html>
