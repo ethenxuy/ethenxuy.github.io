@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-Hans" data-lang="zh" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>伊森表检工坊 — Shopify 商品表导入前检查</title>
+  <meta name="description" content="我是伊森，专门查 Shopify 商品表。导入前逐行检查重复 SKU、价格、变体、库存和图片链接，交付能直接导入的 CSV 和逐条错误报告。20 个商品 ¥49，100 个 ¥199。">
+  <meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="伊森表检工坊 — Shopify 商品表导入前检查">
+  <meta property="og:description" content="供应商的表导入前先查一遍。样品可下载：20 行查出 51 个问题，清理后剩 3 个待确认。">
+  <meta property="og:url" content="https://slowdays.cv/biaojian/">
+  <meta property="og:image" content="https://slowdays.cv/og.png">
+  <link rel="canonical" href="https://slowdays.cv/biaojian/">
+    <style>
+/* SlowDays — slowdays.cv · 2026-12-30 de-AI redesign
+   Plain background, large type, one accent (coral), neutral cards.
+   Font steps: 13 / 15 / 17 / 22 / 28 / 44. No gradients, no shadows. */
+
+:root{
+  --accent-bg:#C73E1D; /* deep coral: white text on it = 5.08:1 */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+[data-theme="dark"]{
+  --bg:#171512; --surface:#201D1A; --surface2:#2A2622;
+  --text:#F5F2ED; --muted:#D6D0C7; --faint:#B8B0A4;
+  --line:rgba(245,242,237,.14); --line-strong:rgba(245,242,237,.32);
+  --accent-text:#FF9A7A; --accent-soft:rgba(255,154,122,.16);
+  --code-bg:#1C1917; --code-text:#F5F2ED; --code-ph:#B8B0A4;
+}
+[data-theme="light"]{
+  --bg:#FBFAF7; --surface:#FFFFFF; --surface2:#F3F1EC;
+  --text:#1C1917; --muted:#44403C; --faint:#57534E;
+  --line:rgba(28,25,23,.12); --line-strong:rgba(28,25,23,.32);
+  --accent-text:#B93A1C; --accent-soft:rgba(199,62,29,.12);
+  --code-bg:#1C1917; --code-text:#F5F2ED; --code-ph:#B8B0A4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent-soft);color:var(--text)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+@media(max-width:560px){.wrap{padding:0 12px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:99;background:var(--accent-bg);color:#FFFFFF;
+  padding:10px 16px;border-radius:8px;font-weight:700;transition:top 200ms var(--ease-out)}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-radius:8px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:var(--bg);
+  border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand,.nav-links,.nav-links a,.nav-actions,.pill-btn,.icon-btn{flex:none;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;
+  font-weight:800;font-size:17px;letter-spacing:-.01em;margin-right:auto}
+.brand-mark{width:24px;height:24px;border-radius:8px;flex:none;background:var(--accent-bg)}
+.brand-mark.small{width:16px;height:16px;border-radius:4px;display:inline-block;vertical-align:-2px}
+.nav-links{display:flex;gap:8px}
+.nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  text-decoration:none;font-weight:700;font-size:15px;padding:0 12px;border-radius:8px;
+  transition:background-color 160ms var(--ease-out)}
+.nav-links a:hover{background:var(--surface2)}
+.nav-links a.nav-cta{background:var(--accent-bg);color:#FFFFFF}
+.nav-links a.nav-cta:hover{filter:brightness(.92)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.pill-btn,.icon-btn{font:inherit;font-weight:700;cursor:pointer;color:var(--text);
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;
+  min-height:44px;transition:background-color 160ms var(--ease-out)}
+.pill-btn{min-width:44px;padding:0 12px;font-size:13px}
+.icon-btn{width:44px;display:grid;place-items:center;padding:0}
+.pill-btn:hover,.icon-btn:hover{background:var(--surface2)}
+[data-theme="dark"] .i-sun{display:block}[data-theme="dark"] .i-moon{display:none}
+[data-theme="light"] .i-sun{display:none}[data-theme="light"] .i-moon{display:block}
+@media(max-width:560px){
+  .nav{gap:6px}.brand-name{display:none}.nav-links{gap:4px}
+  .nav-links a{font-size:13px;padding:0 6px;min-width:44px}
+  .nav-links a.nav-cta{padding:0 10px}
+  .nav-actions{gap:6px}.pill-btn{padding:0 8px}
+  html[data-lang="en"] .brand{display:none}
+}
+@media(max-width:359px){.brand{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 8px}
+@media(min-width:900px){.hero{padding:80px 0 16px}}
+.hero-grid{display:grid;gap:32px;padding-bottom:40px}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.5fr 1fr;align-items:stretch;padding-bottom:56px}}
+.eyebrow{font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent-text);margin:0 0 16px}
+.display{font-weight:800;letter-spacing:-.02em;font-size:44px;line-height:1.15;margin:0 0 20px}
+.lede{font-size:17px;color:var(--muted);max-width:34em;margin:0 0 8px}
+.note{color:var(--faint);font-size:13px}
+.lede-zh{margin:0 0 20px}
+.hero-tags{font-size:15px;color:var(--muted);margin:0 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;
+  font-weight:700;font-size:15px;min-height:44px;text-decoration:none;cursor:pointer;
+  color:var(--text);background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:8px;padding:0 20px;
+  transition:background-color 160ms var(--ease-out),border-color 160ms var(--ease-out)}
+.btn:hover{background:var(--surface2)}
+.btn-primary{background:var(--accent-bg);color:#FFFFFF;border-color:transparent}
+.btn-primary:hover{background:var(--accent-bg);filter:brightness(.92)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:0 16px}
+
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.entry-date{font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent-text);margin:0 0 8px}
+.entry-title{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.3;margin:0 0 10px}
+.entry-desc{color:var(--muted);margin:0 0 16px}
+.entry-note{margin:0;font-family:var(--font-mono)}
+
+/* ---------- sections ---------- */
+.section{padding:56px 0 8px}
+.section-head{margin-bottom:28px}
+.kicker{display:block;font-family:var(--font-mono);font-weight:700;font-size:13px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin-bottom:10px}
+.section-head h2{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0 0 10px}
+.section-sub{color:var(--muted);font-size:17px;margin:0;max-width:38em}
+
+/* ---------- project cards ---------- */
+.projects{display:grid;gap:16px}
+@media(min-width:760px){.projects{grid-template-columns:1fr 1fr;gap:24px}}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;
+  transition:border-color 160ms var(--ease-out)}
+.project:hover{border-color:var(--line-strong)}
+.project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tag{font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--faint)}
+.num{font-family:var(--font-mono);font-size:13px;color:var(--faint)}
+.project h3{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.3;margin:0 0 4px}
+.handle{font-family:var(--font-mono);font-size:13px;color:var(--muted);margin:0 0 12px}
+.project-desc{color:var(--muted);margin:0 0 12px}
+.article-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.article-list a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700;
+  background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;
+  transition:border-color 160ms var(--ease-out)}
+.article-list a:hover{border-color:var(--line-strong)}
+.project-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800;
+  text-decoration:none;color:var(--accent-text)}
+.project-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- tools ---------- */
+.section-tools{padding-bottom:64px}
+.tool-shell{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+@media(min-width:720px){.tool-shell{padding:28px}}
+.tool-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{font:inherit;font-weight:700;font-size:15px;min-height:44px;cursor:pointer;color:var(--muted);
+  background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:0 20px;
+  transition:background-color 160ms var(--ease-out),color 160ms var(--ease-out)}
+.tab:hover{color:var(--text)}
+.tab.is-active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.panel-head h3{font-size:17px;font-weight:800;margin:0 0 4px}
+.panel-head p{color:var(--muted);margin:0 0 20px}
+.io-grid{display:grid;gap:16px}
+@media(min-width:760px){.io-grid{grid-template-columns:1fr 1fr}}
+.field-label{display:block;font-family:var(--font-mono);font-size:13px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.code-area,.text-input{width:100%;font-family:var(--font-mono);font-size:13px;line-height:1.6;
+  color:var(--code-text);background:var(--code-bg);border:1px solid var(--line-strong);
+  border-radius:8px;padding:14px}
+.text-input{min-height:44px}
+.code-area{min-height:168px;resize:vertical}
+.code-area::placeholder,.text-input::placeholder{color:var(--code-ph)}
+.code-area:focus,.text-input:focus{outline:2px solid var(--accent-text);outline-offset:1px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.status{font-weight:700}
+.status.ok{color:var(--text)} .status.err{color:var(--accent-text)}
+.clock-row{display:grid;gap:12px;margin-bottom:24px}
+@media(min-width:760px){.clock-row{grid-template-columns:repeat(3,1fr)}}
+.clock-card{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:16px}
+.clock-label{display:block;font-family:var(--font-mono);font-size:13px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.clock-card strong{font-family:var(--font-mono);font-size:17px;word-break:break-all}
+.time-grid{display:grid;gap:24px}
+@media(min-width:760px){.time-grid{grid-template-columns:1fr 1fr}}
+.time-col h4{font-size:15px;font-weight:800;margin:0 0 12px}
+.hint{color:var(--faint);font-size:13px;margin:8px 0 0}
+.result-list{margin-top:16px;display:grid;gap:8px}
+.result-row{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.result-label{display:block;font-family:var(--font-mono);font-size:13px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.result-value{font-family:var(--font-mono);font-weight:700;word-break:break-all}
+.mini-copy{font:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:none;min-height:44px;
+  color:var(--text);background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:8px;padding:0 14px}
+.mini-copy:hover{background:var(--surface2)}
+.result-error{background:var(--accent-soft);border:1px solid var(--accent-text);
+  border-radius:8px;padding:12px 16px;font-weight:700}
+
+/* ---------- content-service page ---------- */
+.svc-hero{padding-bottom:0}
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.price-card .big{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.price-card .big-sm{font-size:28px}
+.price-card .big-sub{font-size:17px;color:var(--muted);font-weight:700}
+.price-card p{margin:10px 0 0;color:var(--muted)}
+.price-card a{color:var(--accent-text);font-weight:800}
+.svc-grid{display:grid;gap:16px;margin:24px 0}
+@media(min-width:760px){.svc-grid{grid-template-columns:1fr 1fr;gap:24px}}
+.svc-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;
+  transition:border-color 160ms var(--ease-out)}
+.svc-item:hover{border-color:var(--line-strong)}
+.svc-item h3{margin:0 0 8px;font-size:17px;font-weight:800}
+.svc-item p{margin:0;color:var(--muted)}
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:24px;margin:24px 0}
+@media(min-width:720px){.prose{padding:36px}}
+.prose h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:32px 0 12px}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:17px;font-weight:800;margin:24px 0 8px}
+.prose p,.prose li{color:var(--muted)}
+.prose strong{color:var(--text)}
+.prose a{color:var(--accent-text);font-weight:700}
+.prose blockquote{margin:16px 0;padding:14px 18px;border-left:3px solid var(--accent-bg);
+  background:var(--surface2);border-radius:0 8px 8px 0;color:var(--muted)}
+
+/* ---------- footer / toast ---------- */
+.site-footer{border-top:1px solid var(--line);margin-top:24px;padding:36px 0 44px}
+.footer-inner{display:grid;gap:16px}
+.footer-brand{font-weight:800;margin:0}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;
+  font-weight:700;padding:0 16px;border-radius:8px;border:1px solid var(--line-strong);
+  background:var(--surface);transition:background-color 160ms var(--ease-out)}
+.footer-links a:hover{background:var(--surface2)}
+.footer-note{color:var(--faint);font-size:13px;margin:0}
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,80px);
+  background:var(--text);color:var(--bg);font-weight:700;padding:12px 24px;border-radius:8px;
+  opacity:0;pointer-events:none;
+  transition:transform 280ms var(--ease-out),opacity 280ms var(--ease-out)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important}
+}
+
+@media(max-width:560px){.display{font-size:36px}}
+.hero-card{display:flex;flex-direction:column;justify-content:center}
+
+</style>
+  <style>
+    .bj{max-width:42em}
+    .bj h1{font-size:34px;line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+    .bj h2{font-size:21px;margin:44px 0 12px}
+    .bj p{font-size:16.5px;line-height:1.75;margin:0 0 14px}
+    .bj table{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0 8px}
+    .bj th,.bj td{border-bottom:1px solid var(--line);padding:9px 8px 9px 0;text-align:left;vertical-align:top;line-height:1.55}
+    .bj th{color:var(--muted);font-weight:600;white-space:nowrap}
+    .bj .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+    .bj td:first-child,.bj th:first-child{min-width:3.2em}
+    .bj .note{color:var(--muted);font-size:14.5px}
+    .bj ul{margin:0 0 14px;padding-left:1.2em;line-height:1.75;font-size:16.5px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="SlowDays home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">SlowDays</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">首页</a>
+        <a class="nav-cta" href="mailto:ethenxuy@gmail.com">发样本给我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-top:56px">
+      <div class="wrap bj">
+        <h1>伊森表检工坊</h1>
+        <p>我是伊森。供应商发来的商品表，导入 Shopify 之前，我先逐行查一遍。</p>
+        <p>这种表通常不是不能用，是小毛病太多：两个商品用了同一个 SKU，价格一会儿带 ¥ 一会儿带「元」，颜色一列写 Color 一列写颜色，图片链接里还有空格。直接导入，Shopify 只告诉你第几行错了，你改完再导，又错下一行。</p>
+        <p>我查完给你三样东西：一份能直接导入的 CSV、一份逐条错误报告（第几行、哪个字段、什么问题、我怎么处理的）、一份待确认清单。能确定的我直接改好并记下来。不能确定的我不猜，比如 SKU 重复了该改成什么、价格空着该填多少、库存写着「有货」到底有几件，这些留空列出来，你确认了我再补。</p>
+
+        <h2>样品</h2>
+        <p>下面这份是模拟的供应商表，20 行、7 个商品，我埋了 14 类常见错误进去。查出 51 个问题，清理后剩 3 个，都是上面说的那种不能猜的：重复 SKU、一个美元价格混在人民币表里、一个价格空缺。这 3 个商品我设成了 draft，没让它们带着错上架。</p>
+        <table>
+          <tr><th>行</th><th>问题</th><th>处理</th></tr>
+          <tr><td class="num">2、20</td><td>整行重复，SKU <span class="num">TOTE-BLK-001</span> 出现两次</td><td>合并成一行，报告里注明</td></tr>
+          <tr><td class="num">7</td><td>蓝色马克杯的 SKU 和白色款一样，图片链接里有空格</td><td>SKU 留空待确认，坏链接移除</td></tr>
+          <tr><td class="num">9</td><td>价格是 $12.99，全表其他都是人民币</td><td>留空待确认，我不自行换汇</td></tr>
+          <tr><td class="num">11</td><td>库存写的是「有货」，价格写的是「49元」</td><td>价格改成 49.00，库存填 0 待确认</td></tr>
+          <tr><td class="num">17</td><td>库存 −5，图片是相对路径</td><td>库存填 0 待确认，图片移除</td></tr>
+          <tr><td class="num">21</td><td>一行没有标题也没有 SKU，不知道是哪个商品</td><td>没放进清理后的文件，单独列出来问你</td></tr>
+        </table>
+        <p class="note">行数对过账：原始 20 行，减掉重复行和那行无标题的，清理后 18 行，7 个商品一个没少。</p>
+        <p>三个文件都能下载，你可以自己对着看：
+          <a href="/biaojian/messy-supplier.csv">原始表</a>、
+          <a href="/biaojian/cleaned-shopify.csv">清理后的表</a>、
+          <a href="/biaojian/sample-error-report.md">完整错误报告</a>。
+          正式单就按这个标准交。</p>
+
+        <h2>价格</h2>
+        <table>
+          <tr><td>诊断（20 个商品，只出报告不清理）</td><td class="num">¥49</td></tr>
+          <tr><td>清理（100 个简单商品）</td><td class="num">¥199</td></tr>
+          <tr><td>清理（300 个商品）</td><td class="num">¥399–599</td></tr>
+          <tr><td>Overseas (100 simple products)</td><td class="num">$29</td></tr>
+        </table>
+        <p>变体多的表按变体数重新报价，报价在开工前说清，不会做到一半加价。国内微信收款，海外 USDT (BEP20)。</p>
+        <p>接建站和迁移单的工作室，如果客户的表太乱不想自己耗时间，可以把这部分外包给我，报告不带我的名字，你直接转交客户就行。</p>
+
+        <h2>怎么找我</h2>
+        <p>先发 5 行样本到 <a href="mailto:ethenxuy@gmail.com">ethenxuy@gmail.com</a>，价格和 SKU 可以打码，格式留着就行。我看完回你这张表大概有什么问题、清理要多少钱。不合适就不用继续，这一步不收费。</p>
+        <p>谈妥了再发全表。交付时间开工前定，一般 100 个商品一到两天。</p>
+        <p>有几件事我不做：编 SKU、编价格、编库存；爬别人店铺的数据；帮你绕平台规则批量上架。表是你的，我只负责把它查清、整理好。</p>
+
+        <h2>English</h2>
+        <p>I check Shopify product sheets before import: duplicate SKUs, price formats, currency mix-ups, missing prices, broken image links, inconsistent options. You get an import-ready CSV, a row-by-row error report, and a list of things I refused to guess. $29 per 100 simple products, USDT (BEP20). Send 5 masked rows to <a href="mailto:ethenxuy@gmail.com">ethenxuy@gmail.com</a> for a free check and a firm quote.</p>
+
+        <p class="note" style="margin-top:44px">伊森表检工坊 · 上海 · <a href="mailto:ethenxuy@gmail.com">ethenxuy@gmail.com</a> · <a href="https://x.com/SlowDays168" target="_blank" rel="noopener noreferrer">X @SlowDays168</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand"><span class="brand-mark small" aria-hidden="true"></span> © 2026 伊森表检工坊</p>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="/">← 回首页</a>
+        <a href="mailto:ethenxuy@gmail.com">ethenxuy@gmail.com</a>
+      </nav>
+      <p class="footer-note">静态站 · 无 cookie · 匿名统计。</p>
+    </div>
+  </footer>
+</body>
+</html>

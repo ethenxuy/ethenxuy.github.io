@@ -1,0 +1,19 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Variant SKU,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Image Src,Image Position,Image Alt Text,Status
+canvas-tote-bag,Canvas Tote Bag,<p>Reusable canvas tote bag.</p>,,Bags,"tote bag, canvas",TRUE,Color,Black,,,TOTE-BLK-001,shopify,120,deny,manual,39.00,https://cdn.example.com/images/tote-black.jpg,1,Canvas Tote Bag - Black,active
+canvas-tote-bag,,,,,,TRUE,,White,,,TOTE-WHT-001,shopify,85,deny,manual,39.00,https://cdn.example.com/images/tote-white.jpg,2,Canvas Tote Bag - White,active
+canvas-tote-bag,,,,,,TRUE,,Beige,,,TOTE-BEI-001,shopify,0,deny,manual,39.00,https://cdn.example.com/images/tote-beige.jpg,3,Canvas Tote Bag - Beige,active
+ceramic-mug,Ceramic Mug,<p>Glazed ceramic mug.</p>,,Kitchen,"mug, ceramic",FALSE,Size,350ml,Color,White,MUG-350-WHT,shopify,200,deny,manual,29.90,https://cdn.example.com/images/mug-350-white.jpg,1,Ceramic Mug 350ml - White,draft
+ceramic-mug,,,,,,FALSE,,500ml,,White,MUG-500-WHT,shopify,150,deny,manual,35.90,https://cdn.example.com/images/mug-500-white.jpg,2,Ceramic Mug 500ml - White,draft
+ceramic-mug,,,,,,FALSE,,350ml,,Blue,,shopify,60,deny,manual,29.90,,3,Ceramic Mug 350ml - Blue,draft
+aluminum-phone-stand,Aluminum Phone Stand,<p>Adjustable aluminum phone stand.</p>,,Electronics Accessories,"phone stand, aluminum",FALSE,Finish,Silver,,,STAND-SIL-001,shopify,45,deny,manual,89.00,https://cdn.example.com/images/stand-silver.jpg,1,Aluminum Phone Stand - Silver,draft
+aluminum-phone-stand,,,,,,FALSE,,Matte Black,,,STAND-BLK-001,shopify,38,deny,manual,,https://cdn.example.com/images/stand-black.jpg,2,Aluminum Phone Stand - Matte Black,draft
+scented-candle,Scented Candle,<p>Soy wax scented candle.</p>,,Home Fragrance,"candle, soy wax",TRUE,Scent,Vanilla,,,CANDLE-VAN-001,shopify,80,deny,manual,49.00,https://cdn.example.com/images/candle-vanilla.jpg,1,Scented Candle - Vanilla,active
+scented-candle,,,,,,TRUE,,Sandalwood,,,CANDLE-SAN-001,shopify,0,deny,manual,49.00,https://cdn.example.com/images/candle-sandalwood.jpg,2,Scented Candle - Sandalwood,active
+scented-candle,,,,,,TRUE,,Lavender,,,CANDLE-LAV-001,shopify,25,deny,manual,49.00,,3,Scented Candle - Lavender,active
+a5-notebook,A5 Notebook,<p>A5 dotted notebook.</p>,,Stationery,"notebook, a5",FALSE,Color,Black,,,NOTE-A5-BLK,shopify,300,deny,manual,25.00,https://cdn.example.com/images/notebook-black.jpg,1,A5 Notebook - Black,draft
+a5-notebook,,,,,,FALSE,,Blue,,,NOTE-A5-BLU,shopify,280,deny,manual,,https://cdn.example.com/images/notebook-blue.jpg,2,A5 Notebook - Blue,draft
+insulated-water-bottle-750ml,Insulated Water Bottle 750ml,<p>Insulated stainless steel bottle.</p>,,Drinkware,"water bottle, insulated",TRUE,Color,Black,,,BOTTLE-750-BLK,shopify,90,deny,manual,79.00,https://cdn.example.com/images/bottle-black.jpg,1,Insulated Water Bottle 750ml - Black,active
+insulated-water-bottle-750ml,,,,,,TRUE,,White,,,BOTTLE-750-WHT,shopify,0,deny,manual,79.00,https://cdn.example.com/images/bottle-white.jpg,2,Insulated Water Bottle 750ml - White,active
+insulated-water-bottle-750ml,,,,,,TRUE,,Green,,,BOTTLE-750-GRN,shopify,0,deny,manual,79.00,,3,Insulated Water Bottle 750ml - Green,active
+led-desk-lamp,LED Desk Lamp,<p>Dimmable LED desk lamp.</p>,,Lighting,"desk lamp, led",TRUE,Color,White,,,LAMP-WHT-001,shopify,20,deny,manual,1299.00,https://cdn.example.com/images/lamp-white.jpg,1,LED Desk Lamp - White,active
+led-desk-lamp,,,,,,TRUE,,Black,,,LAMP-BLK-001,shopify,15,deny,manual,1299.00,https://cdn.example.com/images/lamp-black.jpg,2,LED Desk Lamp - Black,active

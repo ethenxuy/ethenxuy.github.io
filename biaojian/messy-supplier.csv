@@ -1,0 +1,21 @@
+商品名称,SKU,选项名,选项值,价格,库存,图片链接,分类,描述
+<b>Canvas   Tote Bag</b>,TOTE-BLK-001,颜色, black ,¥39.00,120,https://cdn.example.com/images/tote-black.jpg,bags,<p>Reusable canvas tote bag.</p>
+Canvas Tote Bag,TOTE-WHT-001,Color,White,39,85,https://cdn.example.com/images/tote-white.jpg,Bag > Tote,Reusable canvas tote bag.
+canvas tote bag,TOTE-BEI-001,colour,Beige,¥39.00 ,,https://cdn.example.com/images/tote-beige.jpg,BAGS ,Reusable canvas tote bag.
+Ceramic Mug,MUG-350-WHT,容量,350ml,29.90,200,https://cdn.example.com/images/mug-350-white.jpg,Kitchen / Mugs,Glazed ceramic mug.
+Ceramic Mug,MUG-500-WHT,Size,500 ML,¥ 35.90,150,https://cdn.example.com/images/mug-500-white.jpg,厨房用品,Glazed ceramic mug.
+Ceramic Mug,MUG-350-WHT,颜色,Blue,29.90,60,https://cdn.example.com/images/mug blue.jpg,mugs,"Glazed ceramic mug, 350ml, blue."
+Aluminum Phone Stand,STAND-SIL-001,颜色,Silver,¥89.00,45,https://cdn.example.com/images/stand-silver.jpg,Electronics,Adjustable aluminum phone stand.
+Aluminum Phone Stand,STAND-BLK-001,Finish,Matte Black,$12.99,38,https://cdn.example.com/images/stand-black.jpg,手机配件,Adjustable aluminum phone stand.
+Scented Candle,CANDLE-VAN-001,香型,Vanilla,49.00,80,https://cdn.example.com/images/candle-vanilla.jpg,Home,Soy wax scented candle.
+Scented Candle,CANDLE-SAN-001,Scent,Sandalwood,49元,有货,https://cdn.example.com/images/candle-sandalwood.jpg,家居香氛,Soy wax scented candle.
+Scented Candle,CANDLE-LAV-001,Scent, lavender ,49.00,25,htp://cdn.example.com/images/candle-lavender.jpg,Home Fragrance,Soy wax scented candle.
+A5 Notebook,NOTE-A5-BLK,颜色,Black,25.00,300,https://cdn.example.com/images/notebook-black.jpg,Stationery,A5 dotted notebook.
+A5 Notebook,NOTE-A5-BLU,Color,Blue,,280,https://cdn.example.com/images/notebook-blue.jpg,文具,A5 dotted notebook.
+Insulated Water Bottle 750ml,BOTTLE-750-BLK,颜色,Black,79.00,90,https://cdn.example.com/images/bottle-black.jpg,Drinkware,Insulated stainless steel bottle.
+Insulated Water Bottle 750ml,BOTTLE-750-WHT,Color,White,¥79.00,约50,https://cdn.example.com/images/bottle-white.jpg,水杯,Insulated stainless steel bottle.
+Insulated Water Bottle 750ml,BOTTLE-750-GRN,colour,Green,79.00,-5,images/bottle-green.jpg,Outdoor > Bottles,Insulated stainless steel bottle.
+<i>LED Desk Lamp</i>,LAMP-WHT-001,颜色,White,"¥1,299.00",20,https://cdn.example.com/images/lamp-white.jpg,Lighting,Dimmable LED desk lamp.
+LED Desk Lamp,LAMP-BLK-001,Color,Black,1299元,15,https://cdn.example.com/images/lamp-black.jpg,灯具,Dimmable LED desk lamp.
+<b>Canvas   Tote Bag</b>,TOTE-BLK-001,颜色, black ,¥39.00,120,https://cdn.example.com/images/tote-black.jpg,bags,<p>Reusable canvas tote bag.</p>
+,,颜色,Red,9.90,10,https://cdn.example.com/images/unknown-red.jpg,其他,无标题配件，来源不明。
