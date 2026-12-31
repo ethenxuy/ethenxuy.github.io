@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latte 中文介绍 — 合上 MacBook，Claude Code 继续干活</title>
+<meta name="description" content="Latte 是 Mac 上 AI 编程 Agent 的控制台：Claude Code、Codex、Grok 合盖继续跑，审批推到手机，干完 Mac 自动睡。7 天免费试用，之后 $2/月。">
+<style>
+  :root{
+    --ink:#1d1a16; --muted:#5c564c; --line:#e7e1d6;
+    --bg:#fbf9f5; --card:#ffffff; --accent:#9a5b21; --accent-ink:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding:20px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center}
+  .brand{font-weight:700;font-size:18px;letter-spacing:.02em}
+  .brand span{color:var(--accent)}
+  header a{color:var(--muted);text-decoration:none;font-size:14px}
+  .hero{padding:56px 0 40px}
+  .tag{display:inline-block;font-size:13px;color:var(--accent);border:1px solid var(--accent);
+    border-radius:999px;padding:2px 12px;margin-bottom:18px}
+  h1{font-size:34px;line-height:1.35;margin:0 0 16px;font-weight:700}
+  .lede{font-size:17px;color:var(--muted);margin:0 0 28px}
+  .cta{display:inline-block;background:var(--accent);color:var(--accent-ink);
+    text-decoration:none;font-weight:600;padding:13px 28px;border-radius:10px;font-size:16px}
+  .cta-note{color:var(--muted);font-size:14px;margin-top:12px}
+  section{padding:36px 0;border-top:1px solid var(--line)}
+  h2{font-size:22px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:27px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  ol.steps{margin:0;padding-left:22px}
+  ol.steps li{margin-bottom:12px}
+  ol.steps b{display:block}
+  ol.steps span{color:var(--muted);font-size:15px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .price .num{font-size:32px;font-weight:700}
+  .price .num small{font-size:15px;color:var(--muted);font-weight:400}
+  .price ul{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin:10px 0 2px;font-size:15px}
+  .foot{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  .foot a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Latte<span>.</span></div>
+  <a href="https://siplatte.com/">官方网站 siplatte.com →</a>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">Mac 应用 · 支持 Claude Code / Codex / Grok</div>
+    <h1>合上 MacBook，<br>你的 AI Agent 继续干活</h1>
+    <p class="lede">Latte 是 Mac 上 AI 编程 Agent 的控制台。它知道 Claude Code、Codex、Grok 正在干活还是在等你：合上盖子任务照跑，审批请求推到手机上点一下就行，全部干完 Mac 自动睡觉。</p>
+    <a class="cta" href="https://siplatte.com/">去官网免费试用 7 天</a>
+    <p class="cta-note">不用绑卡 · 试用后 $2/月 · 需要 macOS 14 或更高版本</p>
+  </div>
+
+  <section>
+    <h2>它解决什么问题</h2>
+    <p style="color:var(--muted);margin-top:0">Agent 能跑几个小时，但 Mac 一合盖就睡，任务停在半路；不合盖，又卡在第一个权限确认上等你回来。caffeinate 这类防睡工具不知道 Agent 是在干活、等审批还是已经干完。Latte 接入每个 Agent 的官方 hooks，只在真正干活时保持唤醒。</p>
+    <div class="grid">
+      <div class="card"><h3>合盖继续跑</h3><p>待机、锁屏、合盖都不停；用电池时也可以（需手动开启）。干完立刻放行，Mac 按平时习惯睡觉。</p></div>
+      <div class="card"><h3>手机上审批</h3><p>权限请求和提问通过你自己的 Telegram bot 或 ntfy 推到手机，看清要执行什么再点同意。坐在电脑前时，照常在终端里弹。</p></div>
+      <div class="card"><h3>排队下一步</h3><p>用 ⌃⌥L 把后续步骤排进 Up Next（手机上也能加），每步跑完自动执行你设的检查，比如 npm test，失败就停下来问你。</p></div>
+      <div class="card"><h3>用量到限自动等</h3><p>凌晨撞上用量上限，Mac 先睡省电，重置时间到了自动唤醒，Agent 接着干。</p></div>
+      <div class="card"><h3>放包里也安全</h3><p>电量到你设的下限就睡（最低 7% 必睡），过热暂停 Agent，同一命令反复跑没进展会提醒你。这些硬限制关不掉。</p></div>
+      <div class="card"><h3>代码不出本机</h3><p>代码、提示词、会话记录都留在你的 Mac 上。服务器只知道登录邮箱、设备匿名 ID 和订阅状态。</p></div>
+    </div>
+    <p style="color:var(--muted);font-size:14px">注：排队（Up Next）、手机审批和危险命令拦截目前支持 Claude Code；状态查看、暂停、完成提醒三个 Agent 都支持。</p>
+  </section>
+
+  <section>
+    <h2>怎么用</h2>
+    <ol class="steps">
+      <li><b>1. 下载，用邮箱登录</b><span>在官网下载 Latte，邮箱登录即开始 7 天全功能试用，不用绑卡。一键连接 Claude Code、Codex CLI 或 Grok CLI（连接前会备份原配置）。</span></li>
+      <li><b>2. 开任务，排好后续步骤</b><span>照常在终端里给 Agent 派活，用 ⌃⌥L 打开控制台，把下一步、下下步排进队列。</span></li>
+      <li><b>3. 合盖走人</b><span>去吃饭、健身、睡觉。审批到手机上点，干完了收到一条用了多久的通知，Mac 自己睡。</span></li>
+    </ol>
+    <p style="color:var(--muted);font-size:15px">想合盖运行，需要用管理员密码批准一次 Latte 的小助手程序。手机提醒需要 Telegram 账号或 ntfy app。</p>
+  </section>
+
+  <section>
+    <h2>价格</h2>
+    <div class="price">
+      <div class="num">$2<small> / 月 · 一人一台 Mac</small></div>
+      <ul>
+        <li>先免费试用 7 天，全部功能，不绑卡</li>
+        <li>只有一个套餐：合盖运行、手机审批、电量/过热/卡死防护、活动时间线全包含</li>
+        <li>随时取消，取消后用到当月结束</li>
+        <li>目前是早期访问阶段，在 app 内订阅</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <details><summary>这和 caffeinate / Amphetamine 有什么区别？</summary>
+      <p>防睡工具不知道 Agent 在干什么。Latte 用官方 hooks 判断状态：只在真干活时保持唤醒，合盖用电池也能跑，审批推到手机，干完自动放行睡觉。</p></details>
+    <details><summary>Claude Code 自己不是能防睡吗？</summary>
+      <p>它能防待机睡眠，适合开着盖子坐在桌前。Latte 补的是合盖运行（用电池也可以）、Codex 和 Grok 的覆盖、手机审批，以及电量和过热防护。</p></details>
+    <details><summary>合盖放包里跑，安全吗？</summary>
+      <p>过热会暂停 Agent，温度不降就让 Mac 睡；电量到下限必睡，最低 7%。Latte 若 30 秒没报到，看门狗自动恢复正常睡眠。合盖用电池默认关闭，要自己打开。</p></details>
+    <details><summary>我的代码会被上传吗？</summary>
+      <p>不会。代码、提示词、Agent 输出和会话记录都留在本机；手机消息走你自己的 Telegram bot 或 ntfy，不经过 Latte 服务器。</p></details>
+    <details><summary>试用结束会怎样？</summary>
+      <p>正在跑的 Agent 会跑完，然后 Latte 退到一边，Mac 恢复正常睡眠。在菜单栏里订阅即可立刻恢复。</p></details>
+    <details><summary>需要什么条件？</summary>
+      <p>macOS 14 Sonoma 或更高版本的 Mac；手机提醒需要 Telegram 账号或 ntfy app。离线时付费套餐最长可用 14 天。</p></details>
+  </section>
+
+  <div class="foot">
+    <p>本页是 SlowDays Studio 为 Latte 制作的中文介绍 Demo，内容依据官网公开信息整理，价格与功能以官网为准。</p>
+    <p>产品官网：<a href="https://siplatte.com/">siplatte.com</a> · 联系 Latte：hello@siplatte.com</p>
+  </div>
+</div>
+</body>
+</html>
