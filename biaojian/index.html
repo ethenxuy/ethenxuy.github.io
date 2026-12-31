@@ -251,7 +251,20 @@ a{color:inherit}
 
 </style>
   <style>
+    /* 伊森表检工坊: black & white only, like an inspection report */
+    :root,[data-theme="dark"],[data-theme="light"]{
+      --bg:#FFFFFF; --surface:#FFFFFF; --surface2:#F4F4F4;
+      --text:#111111; --muted:#3D3D3D; --faint:#5A5A5A;
+      --line:rgba(0,0,0,.2); --line-strong:rgba(0,0,0,.55);
+      --accent-bg:#111111; --accent-text:#111111; --accent-soft:rgba(0,0,0,.08);
+      --code-bg:#111111; --code-text:#FFFFFF; --code-ph:#CCCCCC;
+    }
     .bj{max-width:42em}
+    .bj h1{border-bottom:3px solid #111;padding-bottom:14px}
+    .bj h2{border-bottom:1px solid #111;padding-bottom:6px}
+    .bj a{text-decoration:underline;text-underline-offset:3px}
+    .bj th{background:#111;color:#fff;padding-left:8px}
+    .bj td{padding-left:8px}
     .bj h1{font-size:34px;line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
     .bj h2{font-size:21px;margin:44px 0 12px}
     .bj p{font-size:16.5px;line-height:1.75;margin:0 0 14px}
